@@ -106,11 +106,11 @@ class KnightBossController extends Component{
             }
         }
 
-        if(this.gameObject.getComponent(Health).health <= 200){
+        if(this.gameObject.getComponent(Health).health <= 160){
            this.shotMode = 1 
         }
 
-        if(this.gameObject.getComponent(Health).health <= 150){
+        if(this.gameObject.getComponent(Health).health <= 115){
             this.shotMode = 2
         }
 

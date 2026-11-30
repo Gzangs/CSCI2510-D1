@@ -1,6 +1,6 @@
 class BlasterBossController extends Component{
     direction = 1
-    fireInterval = (80 / 60)
+    fireInterval = (7.5 / 60)
     chainShotDelay = 0.15
     chainInterval = 0
     bulletsRemaining = 4

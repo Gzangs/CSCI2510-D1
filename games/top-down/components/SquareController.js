@@ -25,6 +25,8 @@ class SquareController extends Component {
     if (Input.keysDown.includes("ArrowDown"))
       this.transform.position.y = this.transform.position.y + Time.deltaTime * this.speed
 
+    Camera.main.transform.position = Mathf.lerpVector(Camera.main.transform.position, this.transform.position.clone(), 0.1) //closer to 1 is more stiff
+
   }
 
   onCollisionStay(other, mtx){
