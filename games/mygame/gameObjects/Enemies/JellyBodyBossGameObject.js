@@ -1,6 +1,6 @@
 class JellyBodyBossGameObject extends GameObject{
     constructor(){
-        super("JellyBoss", ["Enemy", "Boss"], "ships") //named enemy and tagged enemy
+        super("JellyBoss", ["Enemy", "Boss"], "ships")
         this.addComponent(new Polygon(), {fillStyle: "rgb(201, 48, 209)", points:Assets.triangle})
         this.transform.scale = new Vector2(6, 5)
         this.addComponent(new JellyBodyBossController())

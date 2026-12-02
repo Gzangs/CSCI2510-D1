@@ -33,7 +33,7 @@ class WhaleBossController extends Component{
         if(this.shotMode == 0){
             if (this.timeSinceLastBullet > this.fireInterval){
                 this.timeSinceLastBullet = 0
-                const rotations = [11*Math.PI/6, Math.PI/6] //shoot 3 ways downward
+                const rotations = [11*Math.PI/6, Math.PI/6]
                 for (const rotation of rotations){
                     instantiate(new BulletGameObject(), this.transform.position.clone(), rotation)
                 }

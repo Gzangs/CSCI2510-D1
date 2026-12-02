@@ -15,6 +15,6 @@ class GenericLevel extends Scene{ //this has things that every level has
 
         let wrappedText = new GameObject("WrappedText", [], "UI")
         wrappedText.addComponent(new MultiLineTextLabel(), {fillStyle:"gray", font:"25px Comic Relief", text:"heres a really long string of text so it can wrap and its so long oh my its too much lorem ipsum blah blah blah heres some more text"})
-        this.instantiate(wrappedText, new Vector2(0,100))
+        // this.instantiate(wrappedText, new Vector2(0,100))
     }
 }
