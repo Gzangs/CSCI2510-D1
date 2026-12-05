@@ -57,5 +57,5 @@ class EnemyGameObject extends GameObject{
         const fireSequence = new BTSequence([new BTWait(1.25), new BTFire()])
         behaviorTree.root = new BTParallel([sequence, fireSequence])
         this.addComponent(behaviorTree)
-    }
+    } //
 }

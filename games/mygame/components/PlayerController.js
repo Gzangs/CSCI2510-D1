@@ -83,7 +83,7 @@ class PlayerController extends Component {
         this.bombCooldown -= Time.deltaTime
         this.iframes -= Time.deltaTime 
 
-        if ((this.timeSinceLastLaser > this.fireInterval - (Globals.power * 0.0015) && Globals.power < 33)){ //more power increases fire rate
+        if ((this.timeSinceLastLaser > this.fireInterval - (Globals.power * 0.003) && Globals.power < 33)){ //more power increases fire rate
             this.timeSinceLastLaser = 0
             instantiate(new LaserGameObject(), this.transform.position.clone().minus(new Vector2(0, 50))) //minus will offset laser to front of ship
         }
@@ -92,7 +92,7 @@ class PlayerController extends Component {
             instantiate(new LaserGameObject(), this.transform.position.clone().minus(new Vector2(-6, 50)))
             instantiate(new LaserGameObject(), this.transform.position.clone().minus(new Vector2(6, 50)))
         }
-        else if ((this.timeSinceLastLaser > this.fireInterval - ((Globals.power - 67) * 0.0015) && Globals.power <= 999)){ //triple shot
+        else if ((this.timeSinceLastLaser > this.fireInterval - ((Globals.power - 67) * 0.0005) && Globals.power <= 999)){ //triple shot
             this.timeSinceLastLaser = 0
             instantiate(new LaserGameObject(), this.transform.position.clone().minus(new Vector2(-12, 50)))
             instantiate(new LaserGameObject(), this.transform.position.clone().minus(new Vector2(0, 50)))

@@ -1,6 +1,6 @@
 class JellyBodyBossController extends Component{
     direction = 1
-    fireInterval = (80 / 60)
+    fireInterval = (50 / 60)
     fireIntervalTwo = (100 / 60)
     fireIntervalThree = (40 / 60)
     chainShotDelay = 0.15
@@ -9,6 +9,7 @@ class JellyBodyBossController extends Component{
     shotMode = -1
     fightStarted = false
     phaseThreeRotation = 0
+    rotationOffset = 0
 
     start(){
         this.timeSinceLastBullet = 0
@@ -17,24 +18,33 @@ class JellyBodyBossController extends Component{
     }
 
     fixedUpdate(){
-
+        if(this.gameObject.getComponent(Health).health > 6){
+            this.transform.position.x += Time.deltaTime * 200 * this.direction
+            if(this.transform.position.x > Engine.canvas.width / 1.5 - 250){
+                this.direction = -1
+            }
+            if(this.transform.position.x < 250){
+                this.direction = 1
+            }
+        }
+        else{
+            this.transform.position.x = Engine.canvas.width / 3
+        }
     }
 
     update(){
         this.timeSinceLastBullet += Time.deltaTime
         this.timeSinceLastBulletTwo += Time.deltaTime
         this.timeSinceLastBulletThree += Time.deltaTime
+        this.rotationOffset += 0.5 * Time.deltaTime
         if(this.gameObject.getComponent(Health).health <= 0){
-            let itemGameObject = instantiate(new LifeItemGameObject(), this.transform.position.clone())
-            let itemLetterGameObject = instantiate(new LifeItemLetterGameObject(), new Vector2(-13, 14))
-            itemLetterGameObject.transform.setParent(itemGameObject.transform)
+            let itemGameObject = instantiate(new JellyBossGameObject(), this.transform.position.clone())
 
             this.gameObject.destroy()
             let gameObjects = GameObject.findGameObjectsByType(Transform)
                 for(const gameObject of gameObjects){
                     gameObject.broadcastMessage("updatePoints", [5000]) //5000 points when defeat
                 }
-            Globals.cameraScroll = true
         }
 
         
@@ -42,76 +52,17 @@ class JellyBodyBossController extends Component{
         if(this.shotMode == 0){
             if(this.timeSinceLastBullet > this.fireInterval){
                 this.timeSinceLastBullet = 0
-                const mainGameObject = GameObject.find("Main")
-                const rotations = [Math.PI / 6, 5*Math.PI / 6]
-                for (const rotation of rotations){
-                    instantiate(new SlashBulletGameObject(), mainGameObject.transform.position.clone(), rotation)
-                }
+                instantiate(new BigBulletGameObject(), this.transform.position.clone().minus(new Vector2(0, -20)))
             }
             if(this.timeSinceLastBulletTwo > this.fireIntervalTwo){
                 this.timeSinceLastBulletTwo = 0
-                instantiate(new StarBulletGameObject(), this.transform.position.clone().minus(new Vector2(0, -20)))
-            }
-            
-        }
-
-        if(this.shotMode == 1){
-            if(this.timeSinceLastBullet > this.fireInterval){
-                this.timeSinceLastBullet = 0
-                const mainGameObject = GameObject.find("Main")
-                const rotations = [Math.PI/2, Math.PI/4, 0, (7*Math.PI)/4]
+                const rotations = [Math.PI/2 + this.rotationOffset, Math.PI/4 + this.rotationOffset, 0 + this.rotationOffset, (7*Math.PI)/4 + this.rotationOffset,
+                    (3*Math.PI)/2 + this.rotationOffset, (5*Math.PI)/4 + this.rotationOffset, Math.PI + this.rotationOffset, (3*Math.PI)/4 + this.rotationOffset]
                 for (const rotation of rotations){
-                    instantiate(new SlashBulletGameObject(), mainGameObject.transform.position.clone(), rotation)
-                }
-            }
-
-            if(this.timeSinceLastBulletThree > this.fireIntervalThree){
-                this.timeSinceLastBulletThree = 0
-                let cameraPosition = Camera.main.transform.position
-                let leftEdge = cameraPosition.x - Engine.canvas.width / 2
-                let rightEdge = Engine.canvas.width / 1.5
-                let topEdge = cameraPosition.y - Engine.canvas.height / 2
-                let bottomEdge = cameraPosition.y + Engine.canvas.height / 2
-                instantiate(new KnifeBulletGameObject(), new Vector2(leftEdge + 20, topEdge + 20))
-                instantiate(new KnifeBulletGameObject(), new Vector2(rightEdge - 20, topEdge + 20))
-            }
-        }
-
-        if(this.shotMode == 2){
-            if(this.timeSinceLastBullet > this.fireInterval){
-                this.timeSinceLastBullet = 0
-                const mainGameObject = GameObject.find("Main")
-                instantiate(new SlashBulletGameObject(), mainGameObject.transform.position.clone(), this.phaseThreeRotation)
-                this.phaseThreeRotation += Math.PI/6
-            }
-
-            if(this.timeSinceLastBulletTwo > this.fireIntervalTwo){
-                this.timeSinceLastBulletTwo = 0
-                //const rotations = [Math.PI/4, (7*Math.PI)/4]
-                const rotations = [Math.PI/2, Math.PI/4, (7*Math.PI)/4, (3*Math.PI)/2, (5*Math.PI)/4, Math.PI, (3*Math.PI)/4]
-                for (const rotation of rotations){
-                    instantiate(new StarBulletGameObject(), this.transform.position.clone(), rotation)
+                    instantiate(new FastBulletGameObject(), this.transform.position.clone(), rotation)
                 }
             }
             
-            if(this.timeSinceLastBulletThree > this.fireIntervalThree){
-                this.timeSinceLastBulletThree = 0
-                let cameraPosition = Camera.main.transform.position
-                let leftEdge = cameraPosition.x - Engine.canvas.width / 2
-                let rightEdge = Engine.canvas.width / 1.5
-                let topEdge = cameraPosition.y - Engine.canvas.height / 2
-                let bottomEdge = cameraPosition.y + Engine.canvas.height / 2
-                instantiate(new KnifeBulletGameObject(), new Vector2(leftEdge + 20, topEdge + 20))
-                instantiate(new KnifeBulletGameObject(), new Vector2(rightEdge - 20, topEdge + 20))
-            }
-        }
-
-        if(this.gameObject.getComponent(Health).health <= 200){
-           this.shotMode = 1 
-        }
-
-        if(this.gameObject.getComponent(Health).health <= 150){
-            this.shotMode = 2
         }
 
         let cameraPosition = Camera.main.transform.position
@@ -141,7 +92,7 @@ class JellyBodyBossController extends Component{
 
         if(this.transform.position.x >= leftEdge && this.transform.position.x <= rightEdge &&
         this.transform.position.y >= topEdge && this.transform.position.y <= bottomEdge){ //if on screen
-            this.gameObject.getComponent(Health).health -= 25 //bomb res
+            this.gameObject.getComponent(Health).health -= 5 //bomb res
         }
     }
 }

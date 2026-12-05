@@ -2,9 +2,9 @@ class JellyBossGameObject extends GameObject{
     constructor(){
         super("JellyBoss", ["Enemy", "Boss"], "ships")
         this.addComponent(new Polygon(), {fillStyle: "rgb(201, 48, 209)", points:Assets.square})
-        this.transform.scale = new Vector2(2, 2)
+        this.transform.scale = new Vector2(1.25, 1.25)
         this.addComponent(new JellyBossController())
-        this.addComponent(new Health(), {health:100})
+        this.addComponent(new Health(), {health:150})
         this.addComponent(new Collider())
         this.addComponent(new RigidBody())
     }

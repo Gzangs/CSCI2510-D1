@@ -4,7 +4,7 @@ class WhaleBossGameObject extends GameObject{
         this.addComponent(new Polygon(), {fillStyle: "rgb(193, 122, 0)", points:Assets.triangle})
         this.transform.scale = new Vector2(6, 5)
         this.addComponent(new WhaleBossController())
-        this.addComponent(new Health(), {health:75})
+        this.addComponent(new Health(), {health:50})
         this.addComponent(new Collider())
         this.addComponent(new RigidBody())
     }

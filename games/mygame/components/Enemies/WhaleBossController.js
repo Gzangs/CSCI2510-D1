@@ -1,6 +1,6 @@
 class WhaleBossController extends Component{
     direction = 1
-    fireInterval = (7.5 / 60)
+    fireInterval = (10 / 60)
     fireIntervalTwo = (60 / 60)
     shotMode = 0
 
@@ -30,7 +30,7 @@ class WhaleBossController extends Component{
             Globals.cameraScroll = true
         }
 
-        if(this.shotMode == 0){
+        if(this.shotMode == 0 && Globals.cameraScroll == false){
             if (this.timeSinceLastBullet > this.fireInterval){
                 this.timeSinceLastBullet = 0
                 const rotations = [11*Math.PI/6, Math.PI/6]

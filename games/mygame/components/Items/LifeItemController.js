@@ -22,7 +22,7 @@ class LifeItemController extends Component{
         }
     }
 
-    update(){
+    fixedUpdate(){
         this.initializeArc()
 
         const upwardSpeed = 150 //jump up amount
