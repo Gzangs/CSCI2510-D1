@@ -14,7 +14,10 @@ class LevelController extends Component{
                     SceneManager.loadScene(Level02)
                 }
                 if(SceneManager.currentScene instanceof Level02){    
-                    SceneManager.loadScene(WinScreen) //WinScreen
+                    SceneManager.loadScene(Level03)
+                }
+                if(SceneManager.currentScene instanceof Level03){    
+                    SceneManager.loadScene(WinScreen)
                 }
             }
         }

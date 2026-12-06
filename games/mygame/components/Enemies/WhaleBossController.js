@@ -18,8 +18,8 @@ class WhaleBossController extends Component{
         this.timeSinceLastBulletTwo += Time.deltaTime
 
         if(this.gameObject.getComponent(Health).health <= 0){
-            let itemGameObject = instantiate(new LifeItemGameObject(), this.transform.position.clone())
-            let itemLetterGameObject = instantiate(new LifeItemLetterGameObject(), new Vector2(-13, 14))
+            let itemGameObject = instantiate(new BombItemGameObject(), this.transform.position.clone())
+            let itemLetterGameObject = instantiate(new BombItemLetterGameObject(), new Vector2(-13, 14))
             itemLetterGameObject.transform.setParent(itemGameObject.transform)
 
             this.gameObject.destroy()

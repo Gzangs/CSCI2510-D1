@@ -128,7 +128,9 @@ class KnightBossController extends Component{
             }
         }
 
-        Globals.bossHealth = this.gameObject.getComponent(Health).health
+        if(this.fightStarted == true){
+            Globals.bossHealth = this.gameObject.getComponent(Health).health
+        }
 
     }
 

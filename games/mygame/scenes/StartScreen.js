@@ -2,6 +2,7 @@ class StartButtonController extends Component{
     update(){
         if(Input.mouseButtonsUpThisFrame.includes(0) && Collisions.isCollisionPointPolygon(Input.mousePosition, this.gameObject)){
             SceneManager.loadScene(Level01)
+            //SceneManager.loadScene(Level03)
         }
     }
 }

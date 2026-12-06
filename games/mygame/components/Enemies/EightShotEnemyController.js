@@ -20,15 +20,15 @@ class EightShotEnemyController extends Component{
         this.timeSinceLastBullet += Time.deltaTime
 
         if(this.gameObject.getComponent(Health).health <= 0){
-            /*let itemGameObject = instantiate(new SuperItemGameObject(), this.transform.position.clone())
+            let itemGameObject = instantiate(new SuperItemGameObject(), this.transform.position.clone())
             let itemFillGameObject = instantiate(new SuperItemFillGameObject())
             let itemLetterGameObject = instantiate(new SuperItemLetterGameObject(), new Vector2(-13, 14))
             itemFillGameObject.transform.setParent(itemGameObject.transform)
-            itemLetterGameObject.transform.setParent(itemGameObject.transform)*/
-
-            let itemGameObject = instantiate(new BombItemGameObject(), this.transform.position.clone())
-            let itemLetterGameObject = instantiate(new BombItemLetterGameObject(), new Vector2(-13, 14))
             itemLetterGameObject.transform.setParent(itemGameObject.transform)
+
+            /*let itemGameObject = instantiate(new BombItemGameObject(), this.transform.position.clone())
+            let itemLetterGameObject = instantiate(new BombItemLetterGameObject(), new Vector2(-13, 14))
+            itemLetterGameObject.transform.setParent(itemGameObject.transform)*/
 
             /*let itemGameObject = instantiate(new LifeItemGameObject(), this.transform.position.clone())
             let itemLetterGameObject = instantiate(new LifeItemLetterGameObject(), new Vector2(-13, 14))

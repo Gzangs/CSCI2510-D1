@@ -31,6 +31,9 @@ class JellyBossController extends Component{
     }
 
     fixedUpdate(){
+        let cameraPosition = Camera.main.transform.position
+        let bottomEdge = cameraPosition.y + Engine.canvas.height / 999
+
         if(!this.jumpDone){
             this.initializeArc()
 
@@ -41,7 +44,7 @@ class JellyBossController extends Component{
             this.transform.position.y = (this.arcOrigin.y - (upwardSpeed * (this.arcTime * 2))) + (gravity * ((this.arcTime * 2) ** 2))
         }
 
-        if(this.transform.position.y > Engine.canvas.height / 6){
+        if(this.transform.position.y > bottomEdge){
             this.jumpDone = true
         }
 
@@ -141,7 +144,7 @@ class JellyBossController extends Component{
 
         if(this.transform.position.x >= leftEdge && this.transform.position.x <= rightEdge &&
         this.transform.position.y >= topEdge && this.transform.position.y <= bottomEdge){ //if on screen
-            this.gameObject.getComponent(Health).health -= 25 //bomb res
+            this.gameObject.getComponent(Health).health -= 20 //bomb res
         }
     }
 }
