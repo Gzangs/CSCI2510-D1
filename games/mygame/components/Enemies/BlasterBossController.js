@@ -24,6 +24,7 @@ class BlasterBossController extends Component{
         this.timeSinceLastBullet += Time.deltaTime
 
         if(this.gameObject.getComponent(Health).health <= 0){
+            instantiate(new ExplosionGameObject(228, 35, 167, 15, 20), this.transform.position.clone())
             let itemGameObject = instantiate(new BombItemGameObject(), this.transform.position.clone())
             let itemLetterGameObject = instantiate(new BombItemLetterGameObject(), new Vector2(-13, 14))
             itemLetterGameObject.transform.setParent(itemGameObject.transform)

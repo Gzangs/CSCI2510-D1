@@ -126,7 +126,7 @@ class PlayerController extends Component {
             return
         }
         this.respawnHandled = true
-
+        instantiate(new ExplosionGameObject(255, 128, 114, 15, 20), this.transform.position.clone())
         this.gameObject.destroy()
         let gameObjects = GameObject.findGameObjectsByType(Transform)
         for(const gameObject of gameObjects){

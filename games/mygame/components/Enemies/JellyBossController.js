@@ -32,7 +32,7 @@ class JellyBossController extends Component{
 
     fixedUpdate(){
         let cameraPosition = Camera.main.transform.position
-        let bottomEdge = cameraPosition.y + Engine.canvas.height / 999
+        let bottomEdge = cameraPosition.y
 
         if(!this.jumpDone){
             this.initializeArc()
@@ -65,6 +65,7 @@ class JellyBossController extends Component{
         this.timeSinceLastBulletThree += Time.deltaTime
         this.rotationOffset += 0.5 * Time.deltaTime
         if(this.gameObject.getComponent(Health).health <= 0){
+            instantiate(new ExplosionGameObject(201, 48, 209, 15, 20), this.transform.position.clone())
             let itemGameObject = instantiate(new LifeItemGameObject(), this.transform.position.clone())
             let itemLetterGameObject = instantiate(new LifeItemLetterGameObject(), new Vector2(-13, 14))
             itemLetterGameObject.transform.setParent(itemGameObject.transform)

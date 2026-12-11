@@ -18,7 +18,7 @@ class JellyBodyBossController extends Component{
     }
 
     fixedUpdate(){
-        if(this.gameObject.getComponent(Health).health > 6){
+        if(this.gameObject.getComponent(Health).health > 8){
             this.transform.position.x += Time.deltaTime * 200 * this.direction
             if(this.transform.position.x > Engine.canvas.width / 1.5 - 250){
                 this.direction = -1
@@ -38,6 +38,7 @@ class JellyBodyBossController extends Component{
         this.timeSinceLastBulletThree += Time.deltaTime
         this.rotationOffset += 0.5 * Time.deltaTime
         if(this.gameObject.getComponent(Health).health <= 0){
+            instantiate(new ExplosionGameObject(201, 48, 209, 15, 20), this.transform.position.clone())
             let itemGameObject = instantiate(new JellyBossGameObject(), this.transform.position.clone())
 
             this.gameObject.destroy()

@@ -20,6 +20,7 @@ class HomingShotEnemyController extends Component{
         this.timeSinceLastBullet += Time.deltaTime
 
         if(this.gameObject.getComponent(Health).health <= 0){
+            instantiate(new ExplosionGameObject(255, 182, 37, 5, 10), this.transform.position.clone())
             let itemGameObject = instantiate(new SuperItemGameObject(), this.transform.position.clone())
             let itemFillGameObject = instantiate(new SuperItemFillGameObject())
             let itemLetterGameObject = instantiate(new SuperItemLetterGameObject(), new Vector2(-13, 14))

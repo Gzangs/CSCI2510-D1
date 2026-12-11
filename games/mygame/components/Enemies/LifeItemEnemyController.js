@@ -18,6 +18,7 @@ class LifeItemEnemyController extends Component{
         }*/
 
         if(this.gameObject.getComponent(Health).health <= 0){
+            instantiate(new ExplosionGameObject(255, 0, 255, 5, 10), this.transform.position.clone())
             let itemGameObject = instantiate(new LifeItemGameObject(), this.transform.position.clone())
             let itemLetterGameObject = instantiate(new LifeItemLetterGameObject(), new Vector2(-13, 14))
             itemLetterGameObject.transform.setParent(itemGameObject.transform)

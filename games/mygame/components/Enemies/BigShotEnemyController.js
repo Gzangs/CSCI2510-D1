@@ -10,6 +10,7 @@ class BigShotEnemyController extends Component{
         this.timeSinceLastBullet += Time.deltaTime
 
         if(this.gameObject.getComponent(Health).health <= 0){
+            instantiate(new ExplosionGameObject(135, 17, 156, 10, 10), this.transform.position.clone())
             let itemGameObject = instantiate(new ItemGameObject(), this.transform.position.clone())
             let itemLetterGameObject = instantiate(new ItemLetterGameObject(), new Vector2(-13, 14))
             itemLetterGameObject.transform.setParent(itemGameObject.transform)
